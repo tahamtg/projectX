@@ -1,0 +1,26 @@
+@font-face {
+  font-family: san;
+  src: url('../public/سانفرانسیسکو1.otf');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    gap: 0;
+    font-family: san;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+}
+
+body {
+    overflow-x: hidden;
+    
+}
