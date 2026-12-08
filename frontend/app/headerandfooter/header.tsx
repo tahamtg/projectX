@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import "./header.css";
+import { useState } from "react";
+import { useMediaQuery } from "react-responsive";
 
 const navigation = [
     { id: 1, path: "/", title: "صفحه اصلی" },
@@ -9,14 +13,32 @@ const navigation = [
 ];
 
 export default function Header() {
+
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const isMobile = useMediaQuery({ maxWidth: 600 });
+    const isTablet = useMediaQuery({ minWidth: 601, maxWidth: 1024 });
+
+    const isSmallScreen = isMobile || isTablet;
+
     return (
         <header className="header">
-            <div className="sec1">
+
+            <div className="sec0">
+                <button className="partnership">
+                    مشارکت در تولید
+                </button>
+            </div>
+
+            <div className={`sec1 ${menuOpen ? "active" : ""}`}>
                 <nav>
                     <ul>
                         {navigation.map((item) => (
                             <li key={item.id}>
-                                <Link href={item.path}>
+                                <Link
+                                    href={item.path}
+                                    onClick={() => setMenuOpen(false)}
+                                >
                                     {item.title}
                                 </Link>
                             </li>
@@ -25,11 +47,25 @@ export default function Header() {
                 </nav>
             </div>
 
+            {isSmallScreen && (
+                <button
+                    className="menuButton"
+                    onClick={() => setMenuOpen(!menuOpen)}
+                    aria-label="باز کردن منو"
+                    aria-expanded={menuOpen}
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            )}
+
             <div className="sec2">
                 <Link href="/">
                     <h1>همسود</h1>
                 </Link>
             </div>
+
         </header>
     );
 }

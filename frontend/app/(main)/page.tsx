@@ -1,10 +1,11 @@
 import Image from "next/image";
-import { DitherDemo } from "../components/ui/dither-demo";
+import LineWaves from "../camponent/ui/LineWaves";
+import Hero from "../HeroSec/Hero";
 
 export default function Home() {
   return (
     <>
-    <DitherDemo/>
+      <Hero/>
     </>
   );
 }
