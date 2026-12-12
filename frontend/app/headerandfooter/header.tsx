@@ -7,7 +7,7 @@ import { useMediaQuery } from "react-responsive";
 
 const navigation = [
     { id: 1, path: "/", title: "صفحه اصلی" },
-    { id: 2, path: "/reserve-kala", title: "رزرو کالا" },
+    { id: 2, class: "nav-link", path: "/reserve-kala", title: "رزرو کالا" },
     { id: 3, path: "/about-hamsood", title: "درباره همسود" },
     { id: 4, path: "/contact-us", title: "ارتباط" },
 ];
@@ -34,7 +34,7 @@ export default function Header() {
                 <nav>
                     <ul>
                         {navigation.map((item) => (
-                            <li key={item.id}>
+                            <li key={item.id} className={item.class}>
                                 <Link
                                     href={item.path}
                                     onClick={() => setMenuOpen(false)}

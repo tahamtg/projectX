@@ -1,4 +1,5 @@
 import LineWaves from "../camponent/ui/LineWaves";
+import "./Hero.css";
 
 export default function Hero() {
     return (
@@ -25,7 +26,7 @@ export default function Hero() {
                 clickRipple={false}
                 intro
                 lightMode={false}
-                opacity={0.63}
+                opacity={0.20}
             />
 
             <div className="heroContent">
@@ -36,7 +37,10 @@ export default function Hero() {
                     و از سود آن بهره‌مند شویم.
                 </p>
 
-                <button>شروع مشارکت</button>
+                <div className="buttons">
+                    <button>شروع سرمایه گزاری!</button>
+                    <button>ورود به حساب کاربری</button>
+                </div>
             </div>
 
         </section>
