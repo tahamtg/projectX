@@ -4,10 +4,11 @@ import Link from "next/link";
 import "./header.css";
 import { useState } from "react";
 import { useMediaQuery } from "react-responsive";
+import { storeZustand } from "../stores/StoreZustand";
 
 const navigation = [
     { id: 1, path: "/", title: "صفحه اصلی" },
-    { id: 2, class: "nav-link", path: "/reserve-kala", title: "رزرو کالا" },
+    { id: 2, class: "nav-link", path: "/TradeZone", title: "رزرو کالا" },
     { id: 3, path: "/about-hamsood", title: "درباره همسود" },
     { id: 4, path: "/contact-us", title: "ارتباط" },
 ];
@@ -15,7 +16,8 @@ const navigation = [
 export default function Header() {
 
     const [menuOpen, setMenuOpen] = useState(false);
-
+    const openPopUp = storeZustand((state)=> state.showPopUp)
+    const clodePopUp = storeZustand((state)=> state.closePopUp)
     const isMobile = useMediaQuery({ maxWidth: 600 });
     const isTablet = useMediaQuery({ minWidth: 601, maxWidth: 1024 });
 
@@ -50,7 +52,7 @@ export default function Header() {
             {isSmallScreen && (
                 <button
                     className="menuButton"
-                    onClick={() => setMenuOpen(!menuOpen)}
+                    onClick= {openPopUp}
                     aria-label="باز کردن منو"
                     aria-expanded={menuOpen}
                 >

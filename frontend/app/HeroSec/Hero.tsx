@@ -1,5 +1,6 @@
 import LineWaves from "../camponent/ui/LineWaves";
 import "./Hero.css";
+import Link from "next/link";
 
 export default function Hero() {
     return (
@@ -38,8 +39,8 @@ export default function Hero() {
                 </p>
 
                 <div className="buttons">
-                    <button>شروع سرمایه گزاری!</button>
-                    <button>ورود به حساب کاربری</button>
+                    <Link href="/TradeZone"><button>شروع سرمایه گزاری!</button></Link>
+                    <Link href="/login"><button>ورود به حساب کاربری</button></Link>
                 </div>
             </div>
 

@@ -1,0 +1,102 @@
+.header-trade {
+    height: 85px;
+    width: 100%;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080B10;
+    border-bottom: 1px solid #343B46;
+    color: #FFFFFF;
+}
+
+.header-trade-logo h2 {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header-trade-logo h2 span {
+    color: #8FF0D0;
+}
+
+.header-trade-logo p {
+    font-size: 9px;
+    color: #687482;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.header-trade-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.header-trade-nav a {
+    text-decoration: none;
+    color: #929BA8;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.header-trade-nav a:hover {
+    color: #8FF0D0;
+}
+
+.header-trade-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-trade-login {
+    background: transparent;
+    border: none;
+    color: #D6D6D6;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.header-trade-register {
+    background: #8FF0D0;
+    color: #080B10;
+    border: none;
+    padding: 13px 22px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.header-trade-register:hover {
+    background: #FFFFFF;
+}
+
+.header-trade-register span {
+    font-size: 17px;
+    margin-right: 5px;
+}
+
+@media (max-width: 768px) {
+    .header-trade {
+        padding: 0 4%;
+    }
+
+    .header-trade-nav {
+        display: none;
+    }
+
+    .header-trade-logo h2 {
+        font-size: 16px;
+    }
+
+    .header-trade-actions {
+        gap: 12px;
+    }
+
+    .header-trade-register {
+        padding: 11px 14px;
+        font-size: 11px;
+    }
+}

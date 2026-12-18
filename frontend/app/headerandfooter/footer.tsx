@@ -4,7 +4,7 @@
 import Link from "next/link";
 import "./footer.css";
 import Image from "next/image";
-import { useMusicStore } from "../stores/musicStore";
+import { storeZustand } from "../stores/StoreZustand";
 
 const navigation = [
     { title: "صفحه اصلی", href: "/" },
@@ -15,9 +15,9 @@ const navigation = [
 
 export default function Footer() {
 
-    const isPlaying = useMusicStore((state) => state.isPlaying);
-    const playMusic = useMusicStore((state) => state.play);
-    const pauseMusic = useMusicStore((state) => state.pause);
+    const isPlaying = storeZustand((state) => state.isPlaying);
+    const playMusic = storeZustand((state) => state.play);
+    const pauseMusic = storeZustand((state) => state.pause);
 
     return (
         <footer className="footer">

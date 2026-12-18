@@ -6,13 +6,20 @@ interface MusicStore {
     setAudio: (audio: HTMLAudioElement) => void;
     play: () => void;
     pause: () => void;
+    openPopUp: boolean;
+    showPopUp: ()=> void;
+    closePopUp: ()=> void;
 }
 
-export const useMusicStore = create<MusicStore>((set, get) => ({
+export  const storeZustand = create<MusicStore>((set, get) => ({
 
     audio: null,
-    isPlaying: false,
+    isPlaying: true,
+    openPopUp: false,
     setAudio: (audio) => set({ audio }),
+
+    showPopUp : ()=> set({openPopUp: true}),
+    closePopUp : ()=> set({openPopUp: false}),
 
     play: () => {
         const audio = get().audio;

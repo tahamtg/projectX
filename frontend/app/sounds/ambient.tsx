@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { useMusicStore } from "../stores/musicStore";
+import { storeZustand } from "../stores/StoreZustand";
 
 export default function BackgroundMusic() {
 
-    const setAudio = useMusicStore((state) => state.setAudio);
+    const setAudio = storeZustand((state) => state.setAudio);
 
     useEffect(() => {
 
